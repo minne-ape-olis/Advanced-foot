@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #1a1b38;
+    --muted: #f0f4fd;
+    --border: #e4ebfa;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+  }
+
+  ::selection {
+    background-color: #1a6df5;
+    color: white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-primary-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-primary-600/25 transition-all duration-300 hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-700/30 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border-2 border-primary-600 px-6 py-3 text-base font-semibold text-primary-600 transition-all duration-300 hover:bg-primary-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-xl bg-accent-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-accent-600/25 transition-all duration-300 hover:bg-accent-700 hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-lg shadow-navy-950/5 border border-navy-100/50 transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .card-flat {
+    @apply rounded-2xl bg-navy-50/50 p-6 border border-navy-100/30;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent;
+  }
+
+  .section-label {
+    @apply inline-block rounded-full bg-primary-100 px-4 py-1.5 text-sm font-semibold text-primary-700 mb-4;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-navy-950 mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-navy-900/70 max-w-2xl;
+  }
+
+  .link-underline {
+    @apply relative text-primary-600 font-medium after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary-600 after:transition-all after:duration-300 hover:after:w-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-mesh {
+    background-image:
+      radial-gradient(at 40% 20%, hsla(212, 90%, 55%, 0.08) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsla(160, 90%, 42%, 0.06) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, hsla(240, 50%, 60%, 0.05) 0px, transparent 50%);
+  }
+}
